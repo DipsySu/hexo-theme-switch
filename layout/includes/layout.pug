@@ -1,0 +1,87 @@
+- var htmlClassHideAside = theme.aside.enable && theme.aside.hide ? 'hide-aside' : ''
+- page.aside = is_archive() ? theme.aside.display.archive: is_category() ? theme.aside.display.category : is_tag() ? theme.aside.display.tag : page.aside
+- var suppressToyboxAside = !is_home() && !is_post()
+- var hideAside = !theme.aside.enable || page.aside === false || suppressToyboxAside ? 'hide-aside' : ''
+- var pageType = is_post() ? 'post' : 'page'
+- var toyboxViewClass = is_home() ? 'toybox-home' : is_post() ? 'toybox-post' : (is_archive() || is_tag() || is_category()) ? 'toybox-collection' : 'toybox-page'
+- var toyboxBootClass = is_home() ? 'toybox-ui-pending' : ''
+- var switchShell = theme.switch_shell || {}
+- var switchJournalLabel = switchShell.journal_label || 'PIXEL JOURNAL'
+- var switchTagline = switchShell.tagline || '像素是记忆的缩影，代码是时间的诗行。'
+- var switchPostCount = site.posts ? site.posts.length : 0
+- var switchTagCount = site.tags ? site.tags.length : 0
+- var switchCategoryCount = site.categories ? site.categories.length : 0
+
+doctype html
+html(lang=config.language data-theme=theme.display_mode class=htmlClassHideAside)
+  head
+    include ./head.pug
+  body(class=`toybox-theme switch-theme ${toyboxViewClass} ${toyboxBootClass}`)
+    !=partial('includes/sidebar', {}, {cache: true})
+
+    if page.type !== '404'
+      #body-wrap(class=pageType)
+        header.switch-ambient.switch-ambient--top
+          h1.switch-ambient-title
+            span= config.title
+            small= ` · ${switchJournalLabel}`
+          p.switch-ambient-tagline= switchTagline
+
+        .switch-console(data-switch-view=toyboxViewClass)
+          img.switch-console-frame(src=url_for('/img/switch/switch-frame-cropped.png') alt='' aria-hidden='true')
+          .switch-screen(tabindex='0' role='region' aria-label='博客内容显示屏')
+            .switch-screen-glass(aria-hidden='true')
+            include ./header/index.pug
+
+            main#content-inner.layout(class=hideAside)
+              if body
+                div!= body
+              else
+                block content
+                if theme.aside.enable && page.aside !== false && !suppressToyboxAside
+                  include widget/index.pug
+
+            if toyboxViewClass !== 'toybox-home'
+              footer#footer
+                !=partial('includes/footer', {}, {cache: true})
+
+          include ./switch-controls.pug
+
+        footer.switch-ambient.switch-ambient--bottom
+          nav.switch-ambient-stats(aria-label='站点概览')
+            a(href=url_for('/archives/'))
+              strong= switchPostCount
+              span 篇文章
+            a(href=url_for('/tags/'))
+              strong= switchTagCount
+              span 个标签
+            a(href=url_for('/categories/'))
+              strong= switchCategoryCount
+              span 个分类
+          .switch-ambient-legend(aria-label='Joy-Con 功能说明')
+            span
+              kbd
+                i.fas.fa-arrows-alt(aria-hidden='true')
+              em 浏览
+            span
+              kbd X
+              em 分类
+            span
+              kbd Y
+              em 标签
+            span
+              kbd A
+              em 搜索
+            span
+              kbd B
+              em 归档
+            span
+              kbd
+                i.fas.fa-home(aria-hidden='true')
+              em 首页
+
+    else
+      include ./404.pug
+
+    include ./rightside.pug
+    include ./additional-js.pug

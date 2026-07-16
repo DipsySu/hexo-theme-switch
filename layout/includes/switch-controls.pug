@@ -1,0 +1,40 @@
+nav.switch-controls(aria-label='Switch 快捷功能')
+  button.switch-control.switch-control--up(type='button' data-switch-action='scroll-up' aria-label='屏幕向上滚动' title='向上滚动')
+    span.switch-control-label UP
+  button.switch-control.switch-control--down(type='button' data-switch-action='scroll-down' aria-label='屏幕向下滚动' title='向下滚动')
+    span.switch-control-label DOWN
+  button.switch-control.switch-control--left(type='button' data-switch-action='previous' aria-label='上一篇或返回' title='上一篇 / 返回')
+    span.switch-control-label PREV
+  button.switch-control.switch-control--right(type='button' data-switch-action='next' aria-label='下一篇或前进' title='下一篇 / 前进')
+    span.switch-control-label NEXT
+
+  a.switch-control.switch-control--x(href=url_for('/categories/') aria-label='打开分类' title='X · 分类')
+    span.switch-control-label 分类
+  a.switch-control.switch-control--y(href=url_for('/tags/') aria-label='打开标签' title='Y · 标签')
+    span.switch-control-label 标签
+  button.switch-control.switch-control--a(type='button' data-switch-action='search' aria-label='打开搜索' title='A · 搜索')
+    span.switch-control-label 搜索
+  a.switch-control.switch-control--b(href=url_for('/archives/') aria-label='打开归档' title='B · 归档')
+    span.switch-control-label 归档
+
+  button.switch-control.switch-control--capture(type='button' data-switch-action='settings' aria-label='打开显示设置' title='截图键 · 设置')
+    span.switch-control-label 设置
+  a.switch-control.switch-control--home(href=url_for('/') aria-label='返回首页' title='Home · 首页')
+    span.switch-control-label 首页
+
+.switch-mobile-legend(aria-label='快捷功能')
+  a(href=url_for('/'))
+    i.fas.fa-home(aria-hidden='true')
+    span 首页
+  a(href=url_for('/categories/'))
+    i.fas.fa-folder-open(aria-hidden='true')
+    span 分类
+  button(type='button' data-switch-action='search')
+    i.fas.fa-search(aria-hidden='true')
+    span 搜索
+  a(href=url_for('/tags/'))
+    i.fas.fa-tags(aria-hidden='true')
+    span 标签
+  button(type='button' data-switch-action='settings')
+    i.fas.fa-sliders-h(aria-hidden='true')
+    span 设置
